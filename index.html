@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SilentMail - Your Email Space</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f8fa;
+ color:#172b3a;
+}
+header{
+ background:white;
+ padding:20px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #e8edf0;
+}
+.logo{font-size:25px;font-weight:bold;color:#16866b}
+.logo span{color:#172b3a}
+main{max-width:850px;margin:65px auto;padding:20px}
+h1{text-align:center;font-size:38px}
+.sub{text-align:center;color:#718096}
+.card{
+ background:white;padding:25px;border-radius:16px;
+ box-shadow:0 5px 25px #172b3a0b;margin-top:30px;
+}
+label{font-weight:bold;display:block;margin-bottom:10px}
+input{
+ width:100%;padding:14px;border:1px solid #dce4e8;
+ border-radius:9px;font-size:16px;margin-bottom:15px;
+}
+button{
+ background:#16866b;color:white;border:0;
+ padding:13px 20px;border-radius:9px;
+ cursor:pointer;font-size:15px;font-weight:bold;
+}
+button:hover{background:#106c56}
+.secondary{background:#e9f5f1;color:#16866b}
+.address{display:flex;gap:10px;flex-wrap:wrap}
+.address input{flex:1;min-width:180px}
+.status{color:#16866b;margin-top:15px}
+.message{
+ padding:15px;border:1px solid #e8edf0;
+ border-radius:9px;margin-top:12px;
+}
+footer{text-align:center;color:#8996a1;padding:30px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Silent<span>Mail</span></div>
+ <div>Permanent Email Platform</div>
+</header>
+
+<main>
+ <h1>Your Email. Your Identity.</h1>
+ <p class="sub">Create your personal email address with SilentMail.</p>
+
+ <section class="card">
+  <label>Create your email address</label>
+  <div class="address">
+   <input id="username" placeholder="Choose username">
+   <button onclick="createEmail()">Create Email</button>
+  </div>
+  <p class="status" id="status">Choose a username to get started.</p>
+ </section>
+
+ <section class="card">
+  <label>Your Email Address</label>
+  <div class="address">
+   <input id="email" readonly placeholder="Your email will appear here">
+   <button class="secondary" onclick="copyEmail()">Copy</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <label>Your Inbox</label>
+  <p class="sub">Your received messages will appear here.</p>
+  <div id="inbox">
+   <div class="message">No messages yet.</div>
+  </div>
+  <p class="sub">Email receiving will be activated after backend and domain setup.</p>
+ </section>
+</main>
+
+<footer>© 2026 SilentMail. All rights reserved.</footer>
+
+<script>
+function createEmail(){
+ const username=document.getElementById("username").value
+ .trim().toLowerCase();
+
+ if(!/^[a-z0-9._-]{3,30}$/.test(username)){
+  alert("Use 3-30 letters, numbers, dots, or hyphens.");
+  return;
+ }
+
+ document.getElementById("status").textContent=
+ "Username saved for preview. Email service is not active yet.";
+
+ document.getElementById("email").value=
+ username+"@yourdomain.com";
+}
+
+function copyEmail(){
+ const email=document.getElementById("email").value;
+ if(!email){alert("Create an email first.");return;}
+ navigator.clipboard.writeText(email)
+ .then(()=>alert("Copied!"))
+ .catch(()=>alert("Please copy the address manually."));
+}
+</script>
+</body>
+</html>
